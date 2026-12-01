@@ -274,32 +274,32 @@ const registerInventoryMovementDeclaration: FunctionDeclaration = {
   description:
     'Registra una entrada o salida de mercancía en el inventario del comercio en pesos colombianos (COP). Para salidas, solo debe invocarse si hay stock disponible suficiente.',
   parameters: {
-    type: Type.OBJECT,
+    type:'OBJECT',
     properties: {
       type: {
-        type: Type.STRING,
+        type: 'STRING',
         enum: ['entrada', 'salida'],
         description:
           "Tipo de movimiento: 'entrada' para compras o ingresos a bodega, 'salida' para ventas o despachos.",
       },
       productName: {
-        type: Type.STRING,
+        type: 'STRING',
         description: 'Nombre del producto o código SKU.',
       },
       quantity: {
-        type: Type.NUMBER,
+        type: 'NUMBER',
         description: 'Cantidad de unidades enteras mayor a 0.',
       },
       unitPrice: {
-        type: Type.NUMBER,
+        type: 'NUMBER',
         description: 'Precio o costo unitario en pesos colombianos (COP), mayor a 0.',
       },
       date: {
-        type: Type.STRING,
+        type: 'STRING',
         description: 'Fecha del movimiento en formato YYYY-MM-DD.',
       },
       category: {
-        type: Type.STRING,
+        type: 'STRING',
         description:
           "Categoría comercial del producto ('Electrónica y accesorios', 'Ropa y calzado', 'Hogar y ferretería', 'Cuidado personal', 'Insumos y empaques').",
       },
@@ -313,30 +313,30 @@ const editInventoryMovementDeclaration: FunctionDeclaration = {
   description:
     'Edita un movimiento existente de entrada o salida en el inventario (producto, cantidad, valor unitario en COP, fecha o nota), recalculando stock y totales sin dejar stock negativo.',
   parameters: {
-    type: Type.OBJECT,
+    type: 'OBJECT',
     properties: {
       movementId: {
-        type: Type.STRING,
+        type: 'STRING',
         description: "ID exacto del movimiento a editar (ej. 'MOV-1001').",
       },
       productName: {
-        type: Type.STRING,
+        type: 'STRING',
         description: 'Opcional. Nuevo nombre del producto o código SKU si el usuario pidió cambiarlo.',
       },
       quantity: {
-        type: Type.NUMBER,
+        type: 'NUMBER',
         description: 'Opcional. Nueva cantidad de unidades enteras mayor a 0.',
       },
       unitPrice: {
-        type: Type.NUMBER,
+        type: 'NUMBER',
         description: 'Opcional. Nuevo valor unitario en pesos colombianos (COP) mayor a 0.',
       },
       date: {
-        type: Type.STRING,
+        type: 'STRING',
         description: 'Opcional. Nueva fecha del movimiento en formato YYYY-MM-DD.',
       },
       referenceNote: {
-        type: Type.STRING,
+        type: 'STRING',
         description: 'Opcional. Nueva observación o referencia del movimiento.',
       },
     },
@@ -349,10 +349,10 @@ const deleteInventoryMovementDeclaration: FunctionDeclaration = {
   description:
     'Elimina un movimiento existente del historial de inventario y recalcula el stock y totales del Dashboard. Para entradas, solo debe invocarse si al eliminar no queda stock negativo.',
   parameters: {
-    type: Type.OBJECT,
+    type: 'OBJECT',
     properties: {
       movementId: {
-        type: Type.STRING,
+        type: 'STRING',
         description: "ID exacto del movimiento a eliminar (ej. 'MOV-1001').",
       },
     },
