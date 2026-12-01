@@ -1,10 +1,12 @@
 import 'dotenv/config';
 import crypto from 'crypto';
-import express, { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { Content, FunctionDeclaration, GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
+import type { Content, FunctionDeclaration } from '@google/genai';
+import express from 'express';
+import type { NextFunction, Request, Response } from 'express';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
