@@ -12,10 +12,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
-const DATA_DIR = path.resolve(__dirname, '.data');
+const SESSION_SECRET = process.env.SESSION_SECRET?.trim() || 'clave-fija-cambia-esto-en-produccion';
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), '.data');
 const USERS_FILE = path.resolve(DATA_DIR, 'users.json');
 
 interface AuthUser {
